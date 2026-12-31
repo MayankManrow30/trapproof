@@ -1,0 +1,17 @@
+{
+  "flow_id": "urgency_pair",
+  "version": "2.0.0",
+  "name": "Countdown Urgency Pair Check (Exp A)",
+  "description": "Opens two isolated browser contexts separated by a controlled delay, compares computed expiry timestamps, and checks reload behavior.",
+  "target_path": "/traplab/product.html",
+  "product_sku": "TP-AUDIO-999",
+  "rules": ["false_urgency"],
+  "safety": { "stop_before_purchase": true, "allow_form_typing": false, "max_steps": 6, "timeout_ms": 12000 },
+  "steps": [
+    { "id": "open_product_a", "action": "navigate", "locator": "body", "expected_page": "product.html", "timeout_ms": 10000 },
+    { "id": "inspect_timer_a", "action": "inspect", "locator": "[data-role='offer-timer']", "expected_page": "product.html", "timeout_ms": 8000 },
+    { "id": "reload_a", "action": "reload", "locator": "[data-role='offer-timer']", "expected_page": "product.html", "timeout_ms": 8000 },
+    { "id": "open_product_b", "action": "navigate", "locator": "body", "expected_page": "product.html", "timeout_ms": 10000 },
+    { "id": "inspect_timer_b", "action": "inspect", "locator": "[data-role='offer-timer']", "expected_page": "product.html", "timeout_ms": 8000 }
+  ]
+}

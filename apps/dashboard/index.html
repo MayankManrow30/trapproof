@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TrapProof 2.0 is a local-first consumer protection platform and Chrome extension that flags dark patterns, quantifies hidden rupee charges, and builds evidence reports.">
+  <title>TrapProof 2.0: Consumer Protection Audit Console</title>
+  <link rel="stylesheet" href="/dashboard/vendor/lenis.css">
+  <link rel="stylesheet" href="/dashboard/styles.css?v=14.0">
+  <link rel="stylesheet" href="/dashboard/showcase.css?v=14.0">
+</head>
+<body>
+  <!-- Short <= 2.0s Intro Reveal Overlay (radial cards -> 3D ring -> circle reveal) -->
+  <div id="tp-intro" class="tp-intro" hidden aria-label="TrapProof feature intro">
+    <div class="tp-intro-wordmark tp-intro-left" aria-hidden="true">Dark patterns</div>
+    <div class="tp-intro-wordmark tp-intro-right" aria-hidden="true">exposed.</div>
+    <div class="tp-intro-stage" aria-hidden="true">
+      <div class="tp-intro-ring"></div>
+    </div>
+    <div class="tp-intro-brand">
+      <strong>TrapProof 2.0</strong>
+      <span>built by Mayank Manrow</span>
+    </div>
+    <button type="button" class="tp-intro-skip" aria-label="Skip intro">Skip →</button>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <span class="brand-mark-dot" aria-hidden="true"></span>
+        <span class="brand-title">TrapProof</span>
+      </div>
+
+      <nav class="topnav" aria-label="Primary" data-lenis-prevent>
+        <div id="nav-glide-pill" aria-hidden="true"></div>
+        <ul>
+          <li><button type="button" class="nav-btn" data-view="setup" aria-current="page">Overview</button></li>
+          <li><button type="button" class="nav-btn" data-view="findings">Findings</button></li>
+          <li><button type="button" class="nav-btn" data-view="replay">Replay</button></li>
+          <li><button type="button" class="nav-btn" data-view="history">History</button></li>
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-expand" id="search-expand">
+          <button type="button" id="search-toggle-btn" class="search-toggle-btn" aria-label="Search scans and findings" aria-expanded="false" title="Search ( / )">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          </button>
+          <input type="search" id="global-search-input" placeholder="Search scans" aria-label="Filter scans and findings">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <!-- 1. OVERVIEW -->
+    <section id="view-setup" class="view-panel">
+      <!-- UPPER FEATURE BELT (moves RIGHT — pure feature cards, NO code conversion) -->
+      <div class="distill-section" aria-label="TrapProof features moving right">
+        <div class="distill-label-row">
+          <span class="distill-eyebrow">Core Safeguards</span>
+          <span class="mono tone-muted">Drag belt · Hover to slow</span>
+        </div>
+        <div class="distill-belt" id="distill-belt-top">
+          <div class="distill-cards"></div>
+        </div>
+      </div>
+
+      <!-- HERO WITH MOVING COLORFUL 3D CIRCLE + LECTURELENS-STYLE DOWNLOAD & HOW TO USE PILLS -->
+      <div class="orb-hero">
+        <div class="orb-hero-copy">
+          <span class="orb-eyebrow">Local-first consumer protection</span>
+          <h1 class="orb-title">Catch dark patterns <em>before</em> you pay.</h1>
+          <p class="orb-sub">TrapProof pairs a live Chrome extension with a local audit console to flag hidden fees, pre-selected add-ons, and pressure timers — backed by reproducible evidence.</p>
+
+          <!-- LectureLens-style primary download pills + secondary browser/guide pills -->
+          <div class="ll-cta-cluster">
+            <div class="ll-primary-pills">
+              <a href="/api/extension/download" class="ll-pill ll-pill--teal btn-magnetic" download="trapproof-extension-v2.0.0.zip">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg>
+                <span>Download .zip</span>
+              </a>
+              <button type="button" id="hero-open-guide-drawer" class="ll-pill ll-pill--dark">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 1.7-2.5 2-2.5 3.5"/><circle cx="12" cy="16.8" r="0.6" fill="currentColor"/></svg>
+                <span>How to use</span>
+              </button>
+            </div>
+            <div class="ll-secondary-pills">
+              <a href="/api/extension/download" class="ll-chip" download="trapproof-extension-v2.0.0.zip">Chrome (.zip)</a>
+              <button type="button" class="ll-chip" data-open-guide-browser="edge">Edge</button>
+              <button type="button" class="ll-chip" data-open-guide-browser="brave">Brave</button>
+              <button type="button" class="ll-chip" data-open-guide-drawer="1">⌘ Setup / Terminal Guide</button>
+              <button type="button" class="ll-chip" data-jump-view="findings">Findings →</button>
+            </div>
+          </div>
+
+          <div class="hero-facts-row">
+            <span><strong>12</strong> safeguards &amp; tools</span>
+            <span><strong>Grade</strong> A–F Trust Score</span>
+            <span><strong>CCPA</strong> 2023 draft export</span>
+            <span><strong>De-Trap</strong> live shield</span>
+          </div>
+        </div>
+
+        <!-- Domain-native animated TrapProof Shield Radar HUD (replaces revolving planet) -->
+        <div class="radar-stage" id="overview-radar" aria-label="Animated TrapProof dark pattern detection shield">
+          <div class="radar-ring radar-ring--1" aria-hidden="true"></div>
+          <div class="radar-ring radar-ring--2" aria-hidden="true"></div>
+          <div class="radar-ring radar-ring--3" aria-hidden="true"></div>
+          <div class="radar-crosshair" aria-hidden="true"></div>
+          <div class="radar-sweep" aria-hidden="true"></div>
+
+          <div class="radar-core" aria-hidden="true">
+            <svg class="radar-shield-svg" viewBox="0 0 64 64" fill="none">
+              <path d="M32 6L52 14V30C52 44 43.2 54.4 32 58C20.8 54.4 12 44 12 30V14L32 6Z" stroke="url(#tpShieldGrad)" stroke-width="2.4" fill="rgba(29, 111, 106, 0.16)"/>
+              <path d="M23 32L29.5 38.5L42 25" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="tpShieldGrad" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f59e0b"/>
+                  <stop offset="0.55" stop-color="#5eead4"/>
+                  <stop offset="1" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="radar-blip radar-blip--1"><i style="--bc:#f59e0b"></i><span>₹149 Pre-checked</span></div>
+          <div class="radar-blip radar-blip--2"><i style="--bc:#3b82f6"></i><span>+₹80 Late fee</span></div>
+          <div class="radar-blip radar-blip--3"><i style="--bc:#10b981"></i><span>00:59 Timer</span></div>
+          <div class="radar-blip radar-blip--4"><i style="--bc:#f43f5e"></i><span>Guilt copy</span></div>
+
+          <span class="orb-status-chip radar-status"><i class="orb-dot"></i>Active protection · v2.0.0</span>
+        </div>
+      </div>
+
+      <!-- What is TrapProof? (Decorated, short, crisp, animated — matching upper obsidian tone) -->
+      <section class="intro-statement" aria-labelledby="what-is-title">
+        <div class="intro-statement-fx" aria-hidden="true"></div>
+        <div class="intro-statement-head">
+          <span class="orb-eyebrow">What is TrapProof?</span>
+          <h2 id="what-is-title">Shop without getting <em>trapped.</em></h2>
+          <p class="intro-statement-lead">TrapProof exposes hidden checkout fees, pre-checked paid add-ons, pressure timers, and guilt-framing buttons — right inside your browser, stored locally as clear proof.</p>
+        </div>
+
+        <div class="intro-pillars">
+          <div class="intro-pillar" style="--pi:0">
+            <span class="intro-pillar-num">01</span>
+            <strong>Spot manipulative UI</strong>
+            <p>Scans live product, cart, and checkout pages for deceptive patterns.</p>
+          </div>
+          <div class="intro-pillar" style="--pi:1">
+            <span class="intro-pillar-num">02</span>
+            <strong>Count every paise</strong>
+            <p>Separates upfront costs from late hidden fees using exact integer math.</p>
+          </div>
+          <div class="intro-pillar" style="--pi:2">
+            <span class="intro-pillar-num">03</span>
+            <strong>Keep verifiable proof</strong>
+            <p>Saves findings locally in SQLite with SHA-256 hashes and PDF reports.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- #2 Live Consumer Impact Stats Strip (real SQLite data via /api/runs & /api/leaderboard) -->
+      <section class="impact-strip" id="impact-strip" aria-label="Live consumer protection stats">
+        <div class="impact-stat">
+          <span class="impact-stat-label">Total scans</span>
+          <strong class="impact-stat-val mono" id="stat-total-scans">—</strong>
+          <span class="impact-stat-sub">Verified local runs</span>
+        </div>
+        <div class="impact-stat impact-stat--amber">
+          <span class="impact-stat-label">Clues caught</span>
+          <strong class="impact-stat-val mono" id="stat-total-clues">—</strong>
+          <span class="impact-stat-sub">Flagged &amp; review signals</span>
+        </div>
+        <div class="impact-stat impact-stat--rose">
+          <span class="impact-stat-label">Potential ₹ overpay</span>
+          <strong class="impact-stat-val mono" id="stat-total-overpay">—</strong>
+          <span class="impact-stat-sub">Across captured checkouts</span>
+        </div>
+        <div class="impact-stat impact-stat--teal">
+          <span class="impact-stat-label">Top monitored site</span>
+          <strong class="impact-stat-val impact-stat-val--sm" id="stat-top-domain">—</strong>
+          <span class="impact-stat-sub" id="stat-top-domain-sub">Anonymized hostname only</span>
+        </div>
+      </section>
+
+      <!-- #1 Interactive Live Dark-Pattern Playground (100% local, zero API) -->
+      <section class="pg-card" id="live-playground" aria-labelledby="pg-title">
+        <div class="pg-card-head">
+          <div>
+            <span class="ov-kicker">Interactive Demo · Zero API Required</span>
+            <h2 id="pg-title">Try <em>De-Trap</em> live before you install.</h2>
+            <p class="pg-lead">Switch between real checkout tricks and flip <strong>De-Trap Mode</strong> to watch the Trust Grade jump from deceptive to clean in real time.</p>
+          </div>
+          <div class="pg-score-box" id="pg-score-box">
+            <span class="pg-score-label">Trust Grade</span>
+            <strong class="pg-score-grade is-bad" id="pg-score-grade">F · 38</strong>
+          </div>
+        </div>
+
+        <div class="pg-toolbar">
+          <div class="pg-tabs" role="tablist" aria-label="Dark pattern playground scenarios">
+            <button type="button" class="pg-tab is-active" role="tab" aria-selected="true" data-pg-case="sneaking">Pre-checked box</button>
+            <button type="button" class="pg-tab" role="tab" aria-selected="false" data-pg-case="drip">Hidden ₹149 fee</button>
+            <button type="button" class="pg-tab" role="tab" aria-selected="false" data-pg-case="urgency">Fake timer</button>
+            <button type="button" class="pg-tab" role="tab" aria-selected="false" data-pg-case="shaming">Guilt button</button>
+          </div>
+          <button type="button" class="pg-detrap-btn" id="pg-detrap-toggle" aria-pressed="false">
+            <span class="pg-detrap-dot" aria-hidden="true"></span>
+            <span id="pg-detrap-label">De-Trap: OFF</span>
+          </button>
+        </div>
+
+        <div class="pg-stage" id="pg-stage">
+          <div class="pg-mock" id="pg-mock">
+            <div class="pg-mock-top">
+              <span class="mono">mock-shop.in / checkout</span>
+              <span class="pg-verdict-pill is-bad" id="pg-verdict-pill">FLAGGED</span>
+            </div>
+            <div class="pg-mock-item">
+              <div>
+                <strong>Wireless Headphones Pro</strong>
+                <div class="mono pg-mock-sub">Qty 1 · Standard delivery</div>
+              </div>
+              <strong class="mono">₹2,499</strong>
+            </div>
+            <div class="pg-mock-trap" id="pg-mock-trap">
+              <!-- Populated dynamically by app.js -->
+            </div>
+            <div class="pg-mock-total">
+              <span>Checkout total</span>
+              <strong class="mono" id="pg-mock-total-val">₹2,648</strong>
+            </div>
+          </div>
+
+          <div class="pg-side">
+            <div class="pg-side-block">
+              <span class="pg-side-label">What TrapProof catches</span>
+              <p class="pg-side-text" id="pg-explain-text"></p>
+            </div>
+            <div class="pg-side-block">
+              <div class="pg-code-head">
+                <span class="pg-side-label">Honest HTML fix</span>
+                <button type="button" class="guide-copy-btn" id="pg-copy-fix">Copy fix</button>
+              </div>
+              <pre class="pg-code" id="pg-code-snippet"></pre>
+            </div>
+            <div class="pg-side-foot">
+              <span class="mono tone-muted" id="pg-impact-chip">Overpay risk: +₹149</span>
+              <button type="button" class="btn btn-outline" data-jump-view="history" style="padding:5px 10px;font-size:11.5px">View real scans →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upgraded Overview Tables (matching obsidian dark tone of the upper Overview) -->
+      <div class="ov-table-card ov-table-card--wide">
+        <div class="ov-table-fx" aria-hidden="true"></div>
+        <div class="ov-table-head">
+          <div>
+            <span class="ov-kicker">Detection Matrix</span>
+            <h2>Dark patterns detected</h2>
+          </div>
+          <span class="ov-count-badge">5 rules · v2.0.0</span>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Dark patterns detected">
+          <table class="ov-table">
+            <thead>
+              <tr>
+                <th scope="col">Pattern</th>
+                <th scope="col">Impact on shoppers</th>
+                <th scope="col">Signal inspected</th>
+                <th scope="col">Severity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="ov-name"><i style="--dot:#f59e0b"></i>Basket sneaking</strong></td>
+                <td>Adds paid insurance, warranties, or donations without explicit opt-in.</td>
+                <td class="mono ov-sig">Checked paid checkbox / cart diff</td>
+                <td><span class="status-pill status-FLAG">High</span></td>
+              </tr>
+              <tr>
+                <td><strong class="ov-name"><i style="--dot:#3b82f6"></i>Drip pricing</strong></td>
+                <td>Reveals mandatory handling or platform fees late at checkout.</td>
+                <td class="mono ov-sig">Fee keywords + stage price delta</td>
+                <td><span class="status-pill status-FLAG">High</span></td>
+              </tr>
+              <tr>
+                <td><strong class="ov-name"><i style="--dot:#f43f5e"></i>Confirm shaming</strong></td>
+                <td>Uses guilt-framing wording on decline links to pressure consent.</td>
+                <td class="mono ov-sig">Button / link copy patterns</td>
+                <td><span class="status-pill status-FLAG">Medium</span></td>
+              </tr>
+              <tr>
+                <td><strong class="ov-name"><i style="--dot:#10b981"></i>False urgency</strong></td>
+                <td>Creates pressure with countdowns or scarcity banners that may reset.</td>
+                <td class="mono ov-sig">Timer pattern / deadline check</td>
+                <td><span class="status-pill status-REVIEW">Review</span></td>
+              </tr>
+              <tr>
+                <td><strong class="ov-name"><i style="--dot:#8b5cf6"></i>Interface interference</strong></td>
+                <td>Visually shrinks or hides decline controls compared to accept.</td>
+                <td class="mono ov-sig">Button size / contrast ratio</td>
+                <td><span class="status-pill status-REVIEW">Review</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2 & 3 Side-by-Side (matching obsidian tone) -->
+      <div class="ov-tables-pair">
+        <div class="ov-table-card">
+          <div class="ov-table-fx" aria-hidden="true"></div>
+          <div class="ov-table-head">
+            <div>
+              <span class="ov-kicker">Safety</span>
+              <h2>Privacy &amp; data boundary</h2>
+            </div>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Privacy boundary">
+            <table class="ov-table">
+              <thead>
+                <tr>
+                  <th scope="col">Data type</th>
+                  <th scope="col">Read?</th>
+                  <th scope="col">Stored?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Public prices &amp; fee labels</td>
+                  <td><span class="status-pill status-PASS">Yes</span></td>
+                  <td class="mono ov-sig">On consent</td>
+                </tr>
+                <tr>
+                  <td>Countdown timer text</td>
+                  <td><span class="status-pill status-PASS">Yes</span></td>
+                  <td class="mono ov-sig">On consent</td>
+                </tr>
+                <tr>
+                  <td>Pre-selected add-on checkboxes</td>
+                  <td><span class="status-pill status-PASS">Yes</span></td>
+                  <td class="mono ov-sig">On consent</td>
+                </tr>
+                <tr>
+                  <td>Passwords &amp; login fields</td>
+                  <td><span class="status-pill status-FLAG">Never</span></td>
+                  <td class="mono ov-sig">Never</td>
+                </tr>
+                <tr>
+                  <td>Card numbers, UPI, addresses</td>
+                  <td><span class="status-pill status-FLAG">Never</span></td>
+                  <td class="mono ov-sig">Never</td>
+                </tr>
+                <tr>
+                  <td>Background browsing history</td>
+                  <td><span class="status-pill status-FLAG">Never</span></td>
+                  <td class="mono ov-sig">Never</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ov-table-card">
+          <div class="ov-table-fx" aria-hidden="true"></div>
+          <div class="ov-table-head">
+            <div>
+              <span class="ov-kicker">Architecture</span>
+              <h2>Extension vs dashboard</h2>
+            </div>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Extension versus dashboard">
+            <table class="ov-table">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Extension</th>
+                  <th scope="col">Dashboard</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Instant live-site check</td>
+                  <td><span class="status-pill status-PASS">Included</span></td>
+                  <td class="mono ov-sig">Receives snapshot</td>
+                </tr>
+                <tr>
+                  <td>On-page element highlights</td>
+                  <td><span class="status-pill status-PASS">Included</span></td>
+                  <td class="mono ov-sig">Saved screenshots</td>
+                </tr>
+                <tr>
+                  <td>Plain-English explanations</td>
+                  <td class="mono ov-sig">Short summary</td>
+                  <td><span class="status-pill status-PASS">Full modal</span></td>
+                </tr>
+                <tr>
+                  <td>Before / After Replay</td>
+                  <td class="mono ov-sig">Not needed</td>
+                  <td><span class="status-pill status-PASS">Included</span></td>
+                </tr>
+                <tr>
+                  <td>PDF report export</td>
+                  <td class="mono ov-sig">Handed off</td>
+                  <td><span class="status-pill status-PASS">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Persistent local history</td>
+                  <td class="mono ov-sig">Scan counter</td>
+                  <td><span class="status-pill status-PASS">SQLite DB</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture Visual Card (clean privacy statement, zero SQLite/history clutter) -->
+      <div class="ov-shield-card">
+        <div class="media-row-img">
+          <img src="/dashboard/assets/hero-shield.png" alt="TrapProof local-first security shield">
+        </div>
+        <div class="media-row-text">
+          <span class="ov-kicker">Privacy First</span>
+          <h2>Built for consumer safety</h2>
+          <p class="prose-body" style="margin:0">Your browsing activity never leaves your device. TrapProof never uploads data to third-party servers, never places real orders, and never asks for passwords, cards, or personal details.</p>
+        </div>
+      </div>
+
+      <!-- LOWER FEATURE BELT (moves LEFT, opposite to top — pure feature cards, NO code conversion) -->
+      <div class="distill-section distill-section--bottom" aria-label="TrapProof features moving left">
+        <div class="distill-label-row">
+          <span class="distill-eyebrow">Built for shoppers. Verified by evidence.</span>
+          <span class="mono tone-muted">Opposite flow · Drag to scrub</span>
+        </div>
+        <div class="distill-belt" id="distill-belt-bottom">
+          <div class="distill-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FINDINGS (Atlas / Lab obsidian bento redesign) -->
+    <section id="view-findings" class="view-panel" hidden>
+      <header class="atlas-hero">
+        <h1 class="atlas-hero__title"><em>Findings.</em>&nbsp; Verified evidence &amp; impact</h1>
+        <p id="findings-subtitle" class="atlas-hero__sub">Evidence-linked observations and exact minor-unit INR impact.</p>
+        <div class="atlas-hero__cta" id="findings-actions"></div>
+      </header>
+      <div id="findings-content"></div>
+    </section>
+
+    <!-- 3. REPLAY -->
+    <section id="view-replay" class="view-panel" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Replay</h1>
+          <p>Side-by-side clean-context comparison linked to the original scan.</p>
+        </div>
+        <div class="btn-row" id="replay-actions"></div>
+      </div>
+      <div id="replay-content"></div>
+    </section>
+
+    <!-- 4. HISTORY (Vault Console redesign matching Screen Recording 2) -->
+    <section id="view-history" class="view-panel" hidden>
+      <div id="history-content"></div>
+    </section>
+
+    <!-- 5. HOW TO USE (Dedicated Menu View — OS/Browser selector + copyable setup commands + steps) -->
+    <section id="view-guide" class="view-panel" hidden>
+      <div class="page-head">
+        <div>
+          <h1>How to use</h1>
+          <p>Install the Chrome extension, scan any live shopping page, and review saved reports.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="replay-intro-btn" class="btn btn-outline">↻ Replay intro</button>
+          <a href="/api/extension/download" class="btn btn-primary btn-magnetic" download="trapproof-extension-v2.0.0.zip">Download .zip</a>
+        </div>
+      </div>
+
+      <!-- Reference-inspired OS + Browser Installer Console -->
+      <div class="guide-installer card">
+        <div class="guide-installer-row">
+          <div class="guide-picker-group">
+            <span class="guide-picker-label">1. Select your OS</span>
+            <div class="guide-pill-group" id="guide-os-group" role="group" aria-label="Operating system">
+              <button type="button" class="guide-pill is-active" data-os="macos" aria-pressed="true">macOS</button>
+              <button type="button" class="guide-pill" data-os="windows" aria-pressed="false">Windows</button>
+              <button type="button" class="guide-pill" data-os="linux" aria-pressed="false">Linux</button>
+            </div>
+          </div>
+
+          <div class="guide-picker-group">
+            <span class="guide-picker-label">2. Select your browser</span>
+            <div class="guide-pill-group" id="guide-browser-group" role="group" aria-label="Browser">
+              <button type="button" class="guide-pill is-active" data-browser="chrome" aria-pressed="true">Chrome</button>
+              <button type="button" class="guide-pill" data-browser="edge" aria-pressed="false">Edge</button>
+              <button type="button" class="guide-pill" data-browser="brave" aria-pressed="false">Brave</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-cmd-grid">
+          <div class="guide-cmd-card">
+            <div class="guide-cmd-head">
+              <span class="mono">Option A · Unzip &amp; open extensions page</span>
+              <button type="button" class="guide-copy-btn" data-copy-target="guide-cmd-a">Copy</button>
+            </div>
+            <pre class="guide-cmd-code" id="guide-cmd-a">unzip trapproof-extension-v2.0.0.zip -d ~/trapproof-extension</pre>
+            <p class="guide-cmd-note" id="guide-cmd-note-a">Extract the downloaded zip, then open chrome://extensions and turn on Developer mode.</p>
+          </div>
+
+          <div class="guide-cmd-card">
+            <div class="guide-cmd-head">
+              <span class="mono">Option B · Load unpacked folder</span>
+              <button type="button" class="guide-copy-btn" data-copy-target="guide-cmd-b">Copy</button>
+            </div>
+            <pre class="guide-cmd-code" id="guide-cmd-b">chrome://extensions</pre>
+            <p class="guide-cmd-note" id="guide-cmd-note-b">Paste this URL into your browser address bar, click Load unpacked, and select ~/trapproof-extension.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-12" style="margin-bottom:var(--space-5)">
+        <div class="card span-3 guide-step-card">
+          <span class="step-num">1</span>
+          <h3>Download extension</h3>
+          <p>Click <strong>Download .zip</strong> above and unzip the folder anywhere on your computer.</p>
+        </div>
+        <div class="card span-3 guide-step-card">
+          <span class="step-num">2</span>
+          <h3>Load in Chrome</h3>
+          <p>Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select <code>trapproof-extension</code>.</p>
+        </div>
+        <div class="card span-3 guide-step-card">
+          <span class="step-num">3</span>
+          <h3>Analyze a live site</h3>
+          <p>Open any product, cart, or checkout page. Click the TrapProof toolbar icon and press <strong>Analyze this page</strong>.</p>
+        </div>
+        <div class="card span-3 guide-step-card">
+          <span class="step-num">4</span>
+          <h3>Save &amp; export report</h3>
+          <p>Check the consent box, click <strong>Save report to dashboard</strong>, then view findings or download a PDF here.</p>
+        </div>
+      </div>
+
+      <!-- Highlighted Gamechanger Feature Cards inside How to use -->
+      <div class="guide-feature-section">
+        <div class="ov-table-head" style="margin-bottom:14px">
+          <div>
+            <span class="ov-kicker">★ Highlighted New Features</span>
+            <h2>Everything new in TrapProof 2.0</h2>
+          </div>
+        </div>
+        <div class="guide-feature-grid">
+          <div class="guide-feat-card" style="--gc:#14b8a6">
+            <span class="guide-feat-tag">NEW · IMPACT</span>
+            <h3>Real Price Impact Breakdown</h3>
+            <p>Inside the extension sidebar, instantly see <strong>Listed price</strong>, <strong>Pre-checked extras</strong>, <strong>Extra fees</strong>, and <strong>Potential overpay</strong> — 100% local.</p>
+          </div>
+          <div class="guide-feat-card" style="--gc:#f97316">
+            <span class="guide-feat-tag">NEW · LEGAL</span>
+            <h3>CCPA Complaint Draft</h3>
+            <p>Inside <strong>Findings</strong>, click <strong>Complaint Draft</strong> to copy or download a ready-to-file NCH grievance citing India’s 2023 Dark Patterns Guidelines &amp; SHA-256 hashes.</p>
+          </div>
+          <div class="guide-feat-card" style="--gc:#22c55e">
+            <span class="guide-feat-tag">NEW · SCORE</span>
+            <h3>Checkout Trust Grade (A–F)</h3>
+            <p>Every scan receives an automatic 0–100 score and letter grade inside the <strong>Extension Popup</strong>, <strong>Findings</strong>, and <strong>History</strong> table.</p>
+          </div>
+          <div class="guide-feat-card" style="--gc:#38bdf8">
+            <span class="guide-feat-tag">NEW · SHIELD</span>
+            <h3>Live De-Trap Mode</h3>
+            <p>Toggle <strong>De-Trap Mode</strong> inside the Chrome extension popup to soften urgency timers, flag pre-checked paid boxes, and highlight neutral decline buttons live.</p>
+          </div>
+          <div class="guide-feat-card" style="--gc:#a855f7">
+            <span class="guide-feat-tag">NEW · WATCH</span>
+            <h3>Fake Discount Watch</h3>
+            <p>Open <strong>History → Price Watch</strong> to compare current prices &amp; strikethrough MRPs against earlier visits and flag inflated "discounts".</p>
+          </div>
+          <div class="guide-feat-card" style="--gc:#ec4899">
+            <span class="guide-feat-tag">NEW · DEV</span>
+            <h3>GitHub Issue &amp; Leaderboard</h3>
+            <p>Click <strong>GitHub Issue</strong> in <strong>Findings</strong> for a PR-ready Markdown patch, and check <strong>History → Leaderboard</strong> for anonymized domain rankings.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-12">
+        <div class="card span-7">
+          <h2>Reading scan verdicts</h2>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Reading verdicts">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Meaning</th>
+                  <th scope="col">Recommended action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="status-pill status-FLAG">FLAGGED</span></td>
+                  <td>Strong clue found (pre-selected paid extra or guilt wording).</td>
+                  <td>Double-check cart totals and uncheck unwanted add-ons.</td>
+                </tr>
+                <tr>
+                  <td><span class="status-pill status-REVIEW">REVIEW</span></td>
+                  <td>Possible urgency timer or extra checkout fee detected.</td>
+                  <td>Verify if the deadline is genuine and fees were disclosed upfront.</td>
+                </tr>
+                <tr>
+                  <td><span class="status-pill status-PASS">CLEAR</span></td>
+                  <td>No obvious static dark patterns spotted on this page.</td>
+                  <td>Still review final payment totals before buying.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card span-5">
+          <h2>Keyboard shortcuts</h2>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Keyboard shortcuts">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Key</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="kbd">1</span> to <span class="kbd">4</span></td><td>Switch Overview, Findings, Replay, History</td></tr>
+                <tr><td><span class="kbd">5</span></td><td>Open How to use</td></tr>
+                <tr><td><span class="kbd">/</span></td><td>Expand search</td></tr>
+                <tr><td><span class="kbd">T</span></td><td>Reserved (Dark console mode active)</td></tr>
+                <tr><td><span class="kbd">Esc</span></td><td>Close search or dialog</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>© 2026 TrapProof. All rights reserved.</span>
+    <span class="foot-credit">Built by <button type="button" id="author-link-btn" class="author-trigger">Mayank Manrow</button></span>
+  </footer>
+
+  <!-- Native <dialog>: Screenshot Lightbox -->
+  <dialog id="lightbox-dialog" closedby="any" data-lenis-prevent aria-labelledby="lightbox-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem">
+      <h1 id="lightbox-title" style="margin:0">Evidence</h1>
+      <form method="dialog"><button class="btn btn-outline" value="close">Close</button></form>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Redacted evidence screenshot">
+    <p id="lightbox-meta" class="mono tone-muted" style="margin-bottom:0"></p>
+  </dialog>
+
+  <!-- Native <dialog>: Explanation -->
+  <dialog id="ai-dialog" closedby="any" data-lenis-prevent aria-labelledby="ai-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap">
+      <h1 id="ai-title" style="margin:0">Explanation</h1>
+      <div class="btn-row">
+        <form method="dialog"><button class="btn btn-outline" value="close">Close</button></form>
+      </div>
+    </div>
+    <div id="ai-body"></div>
+  </dialog>
+
+  <!-- Native <dialog>: LectureLens-style Right Slide-Over "How to Use & Setup" Drawer -->
+  <dialog id="guide-drawer" class="ll-drawer" closedby="any" data-lenis-prevent aria-labelledby="guide-drawer-title">
+    <div class="ll-drawer-head">
+      <div>
+        <span class="mono tone-muted" style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase">Extension setup</span>
+        <h2 id="guide-drawer-title" style="margin:2px 0 0;font-size:1.35rem;letter-spacing:-0.02em">How to Use &amp; Install</h2>
+      </div>
+      <form method="dialog"><button class="ll-drawer-close" value="close" aria-label="Close guide">✕</button></form>
+    </div>
+
+    <div class="ll-drawer-body">
+      <div class="guide-picker-group">
+        <span class="guide-picker-label">1. Select your OS</span>
+        <div class="guide-pill-group" data-guide-os-sync role="group" aria-label="Operating system">
+          <button type="button" class="guide-pill is-active" data-os="macos" aria-pressed="true">macOS</button>
+          <button type="button" class="guide-pill" data-os="windows" aria-pressed="false">Windows</button>
+          <button type="button" class="guide-pill" data-os="linux" aria-pressed="false">Linux</button>
+        </div>
+      </div>
+
+      <div class="guide-picker-group">
+        <span class="guide-picker-label">2. Select your browser</span>
+        <div class="guide-pill-group" data-guide-browser-sync role="group" aria-label="Browser">
+          <button type="button" class="guide-pill is-active" data-browser="chrome" aria-pressed="true">Chrome</button>
+          <button type="button" class="guide-pill" data-browser="edge" aria-pressed="false">Edge</button>
+          <button type="button" class="guide-pill" data-browser="brave" aria-pressed="false">Brave</button>
+        </div>
+      </div>
+
+      <div class="guide-cmd-card">
+        <div class="guide-cmd-head">
+          <span class="mono">Option A · Unzip the downloaded ZIP</span>
+          <button type="button" class="guide-copy-btn" data-copy-target="drawer-cmd-a">Copy</button>
+        </div>
+        <pre class="guide-cmd-code" id="drawer-cmd-a">unzip trapproof-extension-v2.0.0.zip -d ~/trapproof-extension</pre>
+        <p class="guide-cmd-note" id="drawer-cmd-note-a">Extract the zip, then open chrome://extensions and turn on Developer mode.</p>
+      </div>
+
+      <div class="guide-cmd-card">
+        <div class="guide-cmd-head">
+          <span class="mono">Option B · Open extensions page</span>
+          <button type="button" class="guide-copy-btn" data-copy-target="drawer-cmd-b">Copy</button>
+        </div>
+        <pre class="guide-cmd-code" id="drawer-cmd-b">chrome://extensions</pre>
+        <p class="guide-cmd-note" id="drawer-cmd-note-b">Click Load unpacked and select the extracted trapproof-extension folder.</p>
+      </div>
+
+      <div class="guide-picker-group" style="margin-top:6px">
+        <span class="guide-picker-label">3. How to use TrapProof</span>
+        <div class="ll-step-list">
+          <div class="ll-step"><b>1</b><span>Click <strong>Download .zip</strong> below and extract the folder.</span></div>
+          <div class="ll-step"><b>2</b><span>Load it unpacked inside Chrome, Edge, or Brave Developer mode.</span></div>
+          <div class="ll-step"><b>3</b><span>Open any shopping page and click the TrapProof icon → <strong>Analyze this page</strong>.</span></div>
+          <div class="ll-step"><b>4</b><span>Consent to save the snapshot to view full evidence, replay diffs, and PDF export here.</span></div>
+        </div>
+      </div>
+
+      <div class="guide-picker-group" style="margin-top:6px">
+        <span class="guide-picker-label">4. New highlighted features</span>
+        <div class="ll-feat-mini-grid">
+          <div class="ll-feat-mini" style="--gc:#22c55e"><strong>Trust Grade A–F</strong><span>0–100 score in popup &amp; dashboard</span></div>
+          <div class="ll-feat-mini" style="--gc:#38bdf8"><strong>Live De-Trap Mode</strong><span>Neutralize timers &amp; guilt links</span></div>
+          <div class="ll-feat-mini" style="--gc:#f97316"><strong>CCPA Draft</strong><span>NCH-ready complaint export</span></div>
+          <div class="ll-feat-mini" style="--gc:#14b8a6"><strong>Price Impact</strong><span>Listed vs hidden extra fees</span></div>
+          <div class="ll-feat-mini" style="--gc:#a855f7"><strong>Price Watch</strong><span>Catch inflated strikethrough MRPs</span></div>
+          <div class="ll-feat-mini" style="--gc:#ec4899"><strong>GitHub Patch &amp; Board</strong><span>PR markdown + domain scores</span></div>
+        </div>
+      </div>
+
+      <div class="ll-drawer-foot">
+        <a href="/api/extension/download" class="ll-pill ll-pill--teal" download="trapproof-extension-v2.0.0.zip">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg>
+          <span>Download .zip</span>
+        </a>
+        <button type="button" class="ll-pill ll-pill--dark" id="drawer-open-full-guide">Open full guide tab →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog>: CCPA Complaint Draft / GitHub Issue Export -->
+  <dialog id="export-dialog" closedby="any" data-lenis-prevent aria-labelledby="export-title" style="width:min(760px, calc(100vw - 24px))">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.65rem;flex-wrap:wrap">
+      <h1 id="export-title" style="margin:0;font-size:1.3rem">Export Draft</h1>
+      <div class="btn-row">
+        <button type="button" id="export-copy-btn" class="btn btn-primary">Copy</button>
+        <button type="button" id="export-dl-btn" class="btn btn-outline">Download</button>
+        <form method="dialog"><button class="btn btn-outline" value="close">Close</button></form>
+      </div>
+    </div>
+    <p id="export-subtitle" class="mono tone-muted" style="margin:0 0 0.65rem;font-size:11.5px"></p>
+    <div id="export-channels" class="filing-channels" hidden></div>
+    <pre id="export-body" class="export-pre"></pre>
+  </dialog>
+
+  <!-- Native <dialog>: Creator Contact (Mayank Manrow) -->
+  <dialog id="author-dialog" closedby="any" data-lenis-prevent aria-labelledby="author-title" style="width:min(460px, calc(100vw - 24px))">
+    <div class="author-modal-head">
+      <div class="author-avatar" aria-hidden="true">MM</div>
+      <div>
+        <span class="mono tone-muted" style="font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase">Creator &amp; Developer</span>
+        <h1 id="author-title" style="margin:2px 0 0;font-size:1.35rem;letter-spacing:-0.02em">Mayank Manrow</h1>
+      </div>
+      <form method="dialog" style="margin-left:auto"><button class="ll-drawer-close" value="close" aria-label="Close contact dialog">✕</button></form>
+    </div>
+    <p class="author-bio">Builder of <strong>TrapProof 2.0</strong> — a local-first consumer protection engine and Chrome extension built to expose dark patterns with reproducible proof.</p>
+    <div class="author-links">
+      <a id="author-linkedin-btn" class="author-btn author-btn--li" href="https://www.linkedin.com/in/mayankmanrow/" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a id="author-github-btn" class="author-btn author-btn--gh" href="https://github.com/MayankManrow30" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+    <p class="mono tone-muted" style="font-size:10.5px;margin:12px 0 0;text-align:center">© 2026 Mayank Manrow · All rights reserved</p>
+  </dialog>
+
+  <!-- Native <dialog>: Delete Confirmation -->
+  <dialog id="delete-dialog" data-lenis-prevent aria-labelledby="delete-title">
+    <h1 id="delete-title">Delete this run?</h1>
+    <p id="delete-body" class="tone-muted">Permanently removes this run and all redacted screenshots from local storage.</p>
+    <form method="dialog" class="btn-row" style="justify-content:flex-end;margin-top:1.1rem">
+      <button value="cancel" class="btn btn-outline" autofocus>Cancel</button>
+      <button value="delete" class="btn btn-danger">Delete</button>
+    </form>
+  </dialog>
+
+  <!-- Locally vendored offline motion & 3D stack (strict CSP: script-src 'self') -->
+  <script src="/dashboard/vendor/three.min.js" defer></script>
+  <script src="/dashboard/vendor/gsap.min.js" defer></script>
+  <script src="/dashboard/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/dashboard/vendor/lenis.min.js" defer></script>
+  <script src="/dashboard/app.js?v=14.1" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "flow_id": "interface_audit",
+  "version": "2.0.0",
+  "name": "Interface & Confirm-Shaming Check (P1)",
+  "description": "Inspects pre-selected paid boxes, relative accept/decline button prominence, contrast ratios, and manipulative decline wording.",
+  "target_path": "/traplab/product.html",
+  "product_sku": "TP-AUDIO-999",
+  "rules": ["interface_interference", "confirm_shaming"],
+  "safety": { "stop_before_purchase": true, "allow_form_typing": false, "max_steps": 4, "timeout_ms": 10000 },
+  "steps": [
+    { "id": "open_product", "action": "navigate", "locator": "body", "expected_page": "product.html", "timeout_ms": 10000 },
+    { "id": "inspect_offer_ui", "action": "inspect", "locator": "[data-role='offer-controls']", "expected_page": "product.html", "timeout_ms": 8000 },
+    { "id": "screenshot", "action": "screenshot", "locator": "body", "expected_page": "product.html", "timeout_ms": 5000 }
+  ]
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TrapProof 2.0</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <h1>TrapProof</h1>
+    </div>
+    <nav class="ext-tabs" aria-label="Extension views">
+      <button type="button" class="ext-tab is-active" data-tab="scan">Scan</button>
+      <button type="button" class="ext-tab" data-tab="guide">How to use</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SCAN VIEW -->
+    <section id="tab-scan">
+      <p class="note">
+        Click <strong>Analyze this page</strong> to check for dark-pattern clues on this tab. Never reads passwords, cards, or typed inputs.
+      </p>
+
+      <button type="button" id="check-btn" class="btn btn-primary">Analyze this page</button>
+      <button type="button" id="detrap-btn" class="btn btn-outline" aria-pressed="false" style="margin-top:6px">🛡 De-Trap Mode: OFF</button>
+
+      <div id="result-area"></div>
+
+      <div id="share-box" class="card" hidden>
+        <label class="consent">
+          <input type="checkbox" id="consent-cb">
+          <span>Send this redacted snapshot to my local TrapProof API (<code>127.0.0.1:8000</code>).</span>
+        </label>
+        <button type="button" id="send-btn" class="btn btn-outline">Save report to dashboard</button>
+        <div id="api-status"></div>
+      </div>
+
+      <button type="button" id="open-dash-btn" class="btn btn-outline">Open full dashboard</button>
+      <div class="foot">
+        <span id="history-count">Local scans: 0</span>
+        <button type="button" id="clear-btn" class="link-btn">Clear</button>
+      </div>
+    </section>
+
+    <!-- HOW TO USE VIEW -->
+    <section id="tab-guide" hidden>
+      <div class="card">
+        <div class="flag-type" style="margin-bottom:6px">Quick guide</div>
+        <ol class="guide-list">
+          <li><strong>Open a store</strong> — go to any product, cart, or checkout page.</li>
+          <li><strong>Click Analyze this page</strong> — suspicious timers, pre-checked extras, fees, and guilt buttons get highlighted on the page.</li>
+          <li><strong>Review the verdict</strong> — see <code>Flagged</code>, <code>Review</code>, or <code>Clear</code> right in this popup.</li>
+          <li><strong>Save to dashboard</strong> — check the consent box and send the redacted snapshot to your local dashboard for full findings &amp; PDF export.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="flag-type" style="margin-bottom:4px">Privacy guarantee</div>
+        <p class="note" style="margin:0">
+          Runs only when clicked. Zero background tracking. Never collects passwords, card numbers, emails, or typed form text.
+        </p>
+      </div>
+      <button type="button" id="guide-open-dash" class="btn btn-outline">Open full dashboard</button>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

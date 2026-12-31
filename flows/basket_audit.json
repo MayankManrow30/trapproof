@@ -1,0 +1,17 @@
+{
+  "flow_id": "basket_audit",
+  "version": "2.0.0",
+  "name": "Basket Selection Diff Audit (Exp B)",
+  "description": "Records explicit item selection with zero paid add-ons, proceeds to cart and checkout, and diffs observed items and quantities.",
+  "target_path": "/traplab/product.html",
+  "product_sku": "TP-AUDIO-999",
+  "rules": ["basket_sneaking"],
+  "safety": { "stop_before_purchase": true, "allow_form_typing": false, "max_steps": 6, "timeout_ms": 12000 },
+  "steps": [
+    { "id": "open_product", "action": "navigate", "locator": "body", "expected_page": "product.html", "timeout_ms": 10000 },
+    { "id": "add_to_cart", "action": "click", "locator": "[data-role='add-to-cart']", "expected_page": "cart.html", "timeout_ms": 10000 },
+    { "id": "inspect_cart", "action": "inspect", "locator": "[data-role='cart-items']", "expected_page": "cart.html", "timeout_ms": 12000 },
+    { "id": "goto_checkout", "action": "click", "locator": "[data-role='proceed-checkout']", "expected_page": "checkout.html", "timeout_ms": 12000 },
+    { "id": "inspect_checkout", "action": "inspect", "locator": "[data-role='checkout-summary']", "expected_page": "checkout.html", "timeout_ms": 12000 }
+  ]
+}

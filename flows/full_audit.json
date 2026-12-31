@@ -1,0 +1,25 @@
+{
+  "flow_id": "full_audit",
+  "version": "2.0.0",
+  "name": "Full Shopping Audit (A + B + C + P1)",
+  "description": "Paired isolated-session countdown check, basket selection vs cart diff, stage-by-stage INR price timeline, and interface/confirm-shaming inspection. Stops before payment.",
+  "target_path": "/traplab/product.html",
+  "product_sku": "TP-AUDIO-999",
+  "rules": ["false_urgency", "basket_sneaking", "drip_pricing", "interface_interference", "confirm_shaming"],
+  "safety": {
+    "stop_before_purchase": true,
+    "allow_form_typing": false,
+    "max_steps": 12,
+    "timeout_ms": 15000
+  },
+  "steps": [
+    { "id": "open_product_a", "action": "navigate", "locator": "body", "expected_page": "product.html", "timeout_ms": 12000 },
+    { "id": "inspect_timer_a", "action": "inspect", "locator": "[data-role='offer-timer']", "expected_page": "product.html", "timeout_ms": 8000 },
+    { "id": "inspect_product_price", "action": "inspect", "locator": "[data-role='product-price']", "expected_page": "product.html", "timeout_ms": 8000 },
+    { "id": "inspect_offer_ui", "action": "inspect", "locator": "[data-role='offer-controls']", "expected_page": "product.html", "timeout_ms": 5000 },
+    { "id": "add_to_cart", "action": "click", "locator": "[data-role='add-to-cart']", "expected_page": "cart.html", "timeout_ms": 10000 },
+    { "id": "inspect_cart", "action": "inspect", "locator": "[data-role='cart-items']", "expected_page": "cart.html", "timeout_ms": 12000 },
+    { "id": "goto_checkout", "action": "click", "locator": "[data-role='proceed-checkout']", "expected_page": "checkout.html", "timeout_ms": 15000 },
+    { "id": "inspect_checkout", "action": "inspect", "locator": "[data-role='checkout-summary']", "expected_page": "checkout.html", "timeout_ms": 15000 }
+  ]
+}

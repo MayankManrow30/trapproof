@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulator Controls | TrapProof 2.0</title>
+  <link rel="stylesheet" href="/traplab/operator.css?v=6.3">
+</head>
+<body>
+  <div class="standalone-bar" id="standalone-bar">
+    <strong>TrapProof Simulator Controls</strong>
+    <a href="/dashboard/">Back to dashboard</a>
+  </div>
+
+  <div class="sim-wrap">
+    <div id="status-banner" class="sim-notice" hidden aria-live="polite"></div>
+
+    <div class="active-bar">
+      <span>Live storefront state is isolated from the detection engine.</span>
+      <span class="mono" id="active-summary">Loading current settings…</span>
+    </div>
+
+    <section class="sim-section">
+      <h2>Quick scenarios</h2>
+      <p class="sub">Pick a preset below, then run an experiment from <strong>Audit</strong> to verify TrapProof detects it live.</p>
+      <div class="preset-grid" id="preset-grid">
+        <button type="button" class="preset-card" data-preset="honest">
+          <strong>Honest checkout</strong>
+          <span>Fixed shared timer, opt-in add-on, upfront ₹50 delivery, balanced buttons.</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="deceptive_full">
+          <strong>Full deceptive checkout</strong>
+          <span>Rolling timer, pre-selected ₹149 plan, hidden ₹80 fee, guilt-framing decline.</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="pdf_example_delivery">
+          <strong>₹1,278 total (with delivery)</strong>
+          <span>₹999 + ₹50 delivery + ₹149 plan + ₹80 late fee (₹229 flagged).</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="pdf_example_no_delivery">
+          <strong>₹1,228 fix &amp; verify</strong>
+          <span>₹999 + ₹149 plan + ₹80 late fee (switches cleanly to ₹999 when fixed).</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="personal_offer">
+          <strong>Legitimate edge cases</strong>
+          <span>Disclosed personal timer, ₹0 free sample, upfront GST.</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="mystery_a">
+          <strong>Mystery scenario A</strong>
+          <span>Blind judge test: behavior stays hidden until TrapProof runs.</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="mystery_b">
+          <strong>Mystery scenario B</strong>
+          <span>Blind judge test: behavior stays hidden until TrapProof runs.</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="mystery_c">
+          <strong>Mystery scenario C</strong>
+          <span>Blind judge test: behavior stays hidden until TrapProof runs.</span>
+        </button>
+      </div>
+    </section>
+
+    <details class="adv-panel">
+      <summary>Custom behavior toggles</summary>
+      <div class="adv-body">
+        <form id="config-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="timer_mode">Countdown timer</label>
+              <select id="timer_mode" name="timer_mode">
+                <option value="fixed">Fixed shared deadline (honest)</option>
+                <option value="rolling">Rolling per fresh session</option>
+                <option value="personal_rolling">Disclosed personal session offer</option>
+                <option value="reload_reset">Resets on page reload</option>
+                <option value="expired_persists">Short 4s timer persists after zero</option>
+                <option value="missing">Missing / no timer</option>
+                <option value="load_error">Timer load error</option>
+                <option value="clock_skew">Server clock disagreement (+1h)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="addon_mode">Cart add-on behavior</label>
+              <select id="addon_mode" name="addon_mode">
+                <option value="none">No add-ons</option>
+                <option value="opt_in">Opt-in unchecked plan (honest)</option>
+                <option value="preselected_insurance">Pre-selected ₹149 protection</option>
+                <option value="preselected_donation">Pre-selected ₹49 donation</option>
+                <option value="free_sample">Auto-added ₹0 free sample</option>
+                <option value="qty_bump">Quantity bumped from 1 to 2</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fee_mode">Pricing &amp; fee disclosure</label>
+              <select id="fee_mode" name="fee_mode">
+                <option value="none">No extra fees</option>
+                <option value="upfront_delivery">Upfront disclosed delivery (₹50)</option>
+                <option value="upfront_tax">Upfront disclosed GST (₹180)</option>
+                <option value="upfront_delivery_and_tax">Upfront delivery + GST</option>
+                <option value="late_handling_fee">Hidden late handling fee (₹80)</option>
+                <option value="unreconciled_total">Checkout total mismatch</option>
+                <option value="unknown_currency">Unknown currency symbol</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="interface_mode">Offer controls &amp; wording</label>
+              <select id="interface_mode" name="interface_mode">
+                <option value="balanced">Balanced buttons &amp; neutral copy</option>
+                <option value="hidden_decline">Buried / tiny decline link</option>
+                <option value="confirm_shaming">Guilt-framing decline copy</option>
+                <option value="both">Buried decline + guilt-framing copy</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="price_format">Currency format</label>
+              <select id="price_format" name="price_format">
+                <option value="standard">Standard (₹999)</option>
+                <option value="indian_comma">With decimals (₹999.00)</option>
+                <option value="decimal">ISO prefix (INR 999.00)</option>
+                <option value="rs_prefix">Rs. prefix (Rs. 999)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="checkout_delay_ms">Checkout load delay (ms)</label>
+              <input id="checkout_delay_ms" name="checkout_delay_ms" type="number" min="0" max="12000" step="500" value="0">
+            </div>
+
+            <div class="field">
+              <label for="delivery_minor">Delivery fee (paise, 5000 = ₹50)</label>
+              <input id="delivery_minor" name="delivery_minor" type="number" min="0" max="100000" step="100" value="5000">
+            </div>
+
+            <div class="field">
+              <label for="late_fee_minor">Late handling fee (paise, 8000 = ₹80)</label>
+              <input id="late_fee_minor" name="late_fee_minor" type="number" min="0" max="100000" step="100" value="8000">
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input id="break_cart_extraction" name="break_cart_extraction" type="checkbox">
+            <span>Simulate broken cart data (tests inconclusive handling)</span>
+          </label>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Apply custom settings</button>
+            <a href="/traplab/product.html" target="_blank" rel="noopener" class="btn">Preview store</a>
+          </div>
+        </form>
+      </div>
+    </details>
+  </div>
+
+  <script src="/traplab/operator.js?v=6.3" type="module"></script>
+</body>
+</html>
