@@ -9,7 +9,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     TRAPPROOF_DATA_DIR=data
 
 COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libatomic1 \
+        libstdc++6 \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir -r requirements.txt \
     && playwright install --with-deps chromium
 
 COPY backend ./backend
